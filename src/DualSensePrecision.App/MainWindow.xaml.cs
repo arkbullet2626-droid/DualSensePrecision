@@ -11,6 +11,19 @@ namespace DualSensePrecision.App;
 
 public sealed partial class MainWindow : Window
 {
+
+    private const string DiscordInviteUrl = "https://discord.gg/u6D34HzhQx";
+
+    // "Join our Discord" in the side menu opens the invite in the default browser.
+    private void Nav_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
+    {
+        if ((args.InvokedItemContainer as FrameworkElement)?.Tag as string != "discord") return;
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(DiscordInviteUrl) { UseShellExecute = true });
+        }
+        catch { /* no default browser; nothing else to do */ }
+    }
     public static new MainWindow? Current { get; private set; }
 
     public MainWindow()

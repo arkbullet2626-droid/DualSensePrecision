@@ -1,4 +1,6 @@
-**Dual Precision 1.0.0** by Opifex Studios: free controller tuning for Windows.
+**Dual Precision 1.0.1** by Opifex Studios: free controller tuning for Windows.
+
+**New in 1.0.1:** **Join our Discord** at the bottom of the side menu opens the Opifex Studios Discord, for help, feedback and news about new apps.
 
 **[Download DualPrecision-Setup.exe](https://github.com/arkbullet2626-droid/DualSensePrecision/releases/latest/download/DualPrecision-Setup.exe)** (about 66 MB). Windows 10 (1809+) or 11, 64-bit. Installs just for your Windows account: no administrator rights needed for the app.
 
