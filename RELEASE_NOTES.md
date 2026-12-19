@@ -1,6 +1,8 @@
-**Dual Precision 1.0.1** by Opifex Studios: free controller tuning for Windows.
+**Dual Precision 1.0.2** by Opifex Studios: free controller tuning for Windows.
 
-**New in 1.0.1:** **Join our Discord** at the bottom of the side menu opens the Opifex Studios Discord, for help, feedback and news about new apps.
+**New in 1.0.2:** opening Dual Precision while a game is already running no longer leaves the game seeing two controllers. HidHide can't take the controller away from a game that already has it, so the Virtual Controller page now has a **Reconnect controller** button: it restarts your controller (Windows asks for permission once), the game lets go of it, and only the virtual pad is left. Unplugging and replugging the controller does the same. Starting Dual Precision before your game (or turning on **Start with Windows**) avoids it entirely.
+
+**In 1.0.1:** **Join our Discord** at the bottom of the side menu opens the Opifex Studios Discord, for help, feedback and news about new apps.
 
 **[Download DualPrecision-Setup.exe](https://github.com/arkbullet2626-droid/DualSensePrecision/releases/latest/download/DualPrecision-Setup.exe)** (about 66 MB). Windows 10 (1809+) or 11, 64-bit. Installs just for your Windows account: no administrator rights needed for the app.
 

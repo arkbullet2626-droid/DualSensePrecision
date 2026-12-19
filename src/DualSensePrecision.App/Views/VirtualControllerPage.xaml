@@ -51,6 +51,8 @@
                         <Button x:Name="GetHidHideButton" Content="Open the official HidHide download page" Click="OnGetHidHide" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="ReconnectButton" Content="Reconnect controller" Click="OnReconnect" Visibility="Collapsed"
+                                ToolTipService.ToolTip="For a game that was already open: restarts your controller so the game lets go of it. Windows asks for permission." />
                         <Button x:Name="CheckButton" Content="Check what games see" Click="OnCheckGames" />
                         <ProgressRing x:Name="CheckRing" IsActive="False" Width="18" Height="18" />
                     </StackPanel>

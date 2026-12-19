@@ -66,6 +66,19 @@ public sealed partial class VirtualControllerPage : Page
             ? "HidHide is installed but its driver isn't running yet. Restart Windows, then come back here."
             : "HidHide isn't installed. Get it from its official page (HidHide_1.5.230_x64.exe), run it and click through its screens, then restart Windows. Or run the Dual Precision setup again with 'Download and install HidHide' ticked.";
         DoubleInputBar.IsOpen = !h.IsHiding;
+        ReconnectButton.Visibility = h.IsHiding ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void OnReconnect(object sender, RoutedEventArgs e)
+    {
+        ReconnectButton.IsEnabled = false;
+        CheckResult.Text = "Reconnecting… click Yes if Windows asks for permission.";
+        try
+        {
+            var r = await ControllerReconnect.RunAsync();
+            CheckResult.Text = r.Message;
+        }
+        finally { ReconnectButton.IsEnabled = true; }
     }
 
     private async void OnHideToggled(object sender, RoutedEventArgs e)

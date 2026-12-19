@@ -35,6 +35,16 @@ public sealed class HideService : IDisposable
     /// <summary>Raised (on a background thread) whenever the state above changes.</summary>
     public event Action? Changed;
 
+    private DateTime _holdUntilUtc;
+
+    /// <summary>While the controller is being restarted on purpose, keep it hidden even though it briefly
+    /// disconnects, so a running game can't open it again as it comes back. Zero ends the hold.</summary>
+    public void HoldWhileReconnecting(TimeSpan duration)
+    {
+        _holdUntilUtc = duration <= TimeSpan.Zero ? DateTime.MinValue : DateTime.UtcNow + duration;
+        if (duration <= TimeSpan.Zero) Reevaluate();
+    }
+
     public HideService()
     {
         _worker = new Thread(Run) { IsBackground = true, Name = "HidHide" };
@@ -108,6 +118,12 @@ public sealed class HideService : IDisposable
             }
             if (!Wanted(out var family, out var path))
             {
+                if (IsHiding && DateTime.UtcNow < _holdUntilUtc && AppServices.Viiper?.State == VirtualState.Connected)
+                {
+                    Status = "Reconnecting your controller… it stays hidden from games while it comes back.";
+                    Notify();
+                    return;
+                }
                 Restore(null);
                 Status = AppServices.Viiper?.State == VirtualState.Connected
                     ? "Waiting for a controller."
@@ -128,7 +144,16 @@ public sealed class HideService : IDisposable
 
             var settings = AppServices.Settings;
             var ours = settings.HiddenByApp ?? Array.Empty<string>();
-            if (IsHiding && targets.ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(Hidden)) return; // nothing changed
+            if (IsHiding && targets.ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(Hidden))
+            {
+                if (_holdUntilUtc != DateTime.MinValue) // back after a reconnect
+                {
+                    _holdUntilUtc = DateTime.MinValue;
+                    Status = HidingStatus(family, targets.Count);
+                    Notify();
+                }
+                return; // nothing changed
+            }
 
             // 1. Make sure this app can still read the controller.
             var me = HidHideClient.OwnImagePath() ?? throw new HidHideException("Couldn't work out this app's path for HidHide's allowed list.");
@@ -157,11 +182,14 @@ public sealed class HideService : IDisposable
             Hidden = targets;
             AppLog.Info($"Hiding real {family} controller from games ({targets.Count} device entries)");
             LastError = null;
-            Status = $"Hiding your {(family == ControllerFamily.Xbox ? "Xbox controller" : "DualSense")} from games ({targets.Count} device entries). " +
-                     "Start (or restart) your game now so it picks this up.";
+            Status = HidingStatus(family, targets.Count);
             Notify();
         }
     }
+
+    private static string HidingStatus(ControllerFamily family, int count) =>
+        $"Hiding your {(family == ControllerFamily.Xbox ? "Xbox controller" : "DualSense")} from games ({count} device entries). " +
+        "A game that was already open can still see it: click Reconnect controller below (or unplug and replug it) so the game lets go of it.";
 
     /// <summary>The current controller's device entries, if one is connected (used when the user switches hiding off).</summary>
     private static IReadOnlyList<string> CurrentTargetsOrEmpty()
