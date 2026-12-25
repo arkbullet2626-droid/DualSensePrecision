@@ -7,13 +7,14 @@
     <ScrollViewer>
         <StackPanel Padding="{StaticResource DsPagePadding}" Spacing="20" MaxWidth="1240" HorizontalAlignment="Left">
 
-            <Grid>
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel>
                     <TextBlock Text="Profiles" Style="{StaticResource DsPageTitle}" />
                     <TextBlock Style="{StaticResource DsPageSubtitle}"
                                Text="Each profile keeps its own sticks, triggers, button mappings, macros, lights and virtual controller setting. Switching is instant." />
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <StackPanel Orientation="Horizontal" Spacing="8" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom">
                     <DropDownButton x:Name="NewButton" Content="New profile" Style="{StaticResource AccentButtonStyle}">
                         <DropDownButton.Flyout>
                             <MenuFlyout x:Name="TemplateMenu" Placement="BottomEdgeAlignedRight" />

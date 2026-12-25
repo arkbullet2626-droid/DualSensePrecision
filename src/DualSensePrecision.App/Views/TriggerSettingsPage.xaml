@@ -9,14 +9,15 @@
     <ScrollViewer>
         <StackPanel Padding="{StaticResource DsPagePadding}" Spacing="20" MaxWidth="1240" HorizontalAlignment="Left">
 
-            <Grid>
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel>
                     <TextBlock Text="Trigger Settings" Style="{StaticResource DsPageTitle}" />
                     <TextBlock Style="{StaticResource DsPageSubtitle}">
                         <Run Text="Editing profile" /> <Run Text="{x:Bind ViewModel.ProfileName, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource DsTextPrimaryBrush}" /><Run Text=". Changes apply instantly and save automatically." />
                     </TextBlock>
                 </StackPanel>
-                <SelectorBar HorizontalAlignment="Right" VerticalAlignment="Bottom" SelectionChanged="OnTriggerSelected">
+                <SelectorBar Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" SelectionChanged="OnTriggerSelected">
                     <SelectorBarItem x:Name="LeftTab" Text="L2 (left)" IsSelected="True" />
                     <SelectorBarItem x:Name="RightTab" Text="R2 (right)" />
                 </SelectorBar>

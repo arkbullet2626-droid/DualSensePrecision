@@ -1,4 +1,16 @@
-# Dual Precision 1.0.2
+# Dual Precision 1.0.3
+
+**1.0.3** fixes page descriptions running underneath the header buttons/tabs (reported on Profiles, behind "New profile" and "Import…"). The same layout was used on Button Mapping, Stick Settings and Trigger Settings, so all four are fixed: the description now wraps in its own column to the left of the buttons.
+
+### Tests for 1.0.3
+W1. Profiles: the description wraps onto two lines and ends before **New profile** / **Import…**; nothing is hidden behind them.
+W2. Button Mapping, Stick Settings, Trigger Settings: the description ends before the **Normal/Shift layer**, **Left/Right stick** and **L2/R2** tabs.
+W3. Make the window narrow, then drag it wide: the text re-wraps and never goes under the buttons. Try Settings → Interface scale 150 % as well.
+W4. The buttons and tabs still work (New profile menu opens, Import opens a file picker, tabs switch).
+
+---
+
+# From 1.0.2
 
 **1.0.2** fixes two players in a game that was already open when Dual Precision started (e.g. pressing Options in Rocket League training added a second player). HidHide only blocks programs that open the controller after hiding starts; a running game keeps its handle. New **Reconnect controller** button on the Virtual Controller page restarts the controller's device (one Windows permission prompt) so the game lets go of it, and hiding stays on while the controller comes back so the game can't grab it again.
 
@@ -18,7 +30,7 @@ H6. Unplug and replug the controller instead of using the button: also one playe
 
 ### Tests for 1.0.0
 F1. Install over 0.19.0: the desktop shortcut and Start menu entry show the amber DP icon (if not straight away, after signing out and in).
-F2. About shows **Version 1.0.2**, and **Check for updates** says you're up to date.
+F2. About shows **Version 1.0.3**, and **Check for updates** says you're up to date.
 
 ---
 
@@ -147,7 +159,7 @@ Everything planned for 1.0 is in this build. If the tests below pass, the next b
 ## Install
 
 1. Close Dual Precision completely (if it's in the tray: right-click the icon → **Exit**).
-2. Run **`DualPrecision-1.0.2-setup.exe`**. If SmartScreen appears: **More info → Run anyway**.
+2. Run **`DualPrecision-1.0.3-setup.exe`**. If SmartScreen appears: **More info → Run anyway**.
 3. VIIPER and HidHide are already installed, so their boxes don't appear. Leave **Start Dual Precision with Windows** unticked for now (test 9 covers it).
 
 ## Tests
@@ -170,7 +182,7 @@ Everything planned for 1.0 is in this build. If the tests below pass, the next b
 9. Settings → turn on **Start with Windows**. Sign out and back in (or restart): the app starts in the tray without opening a window. Turn it off again if you don't want it.
 
 **E. Updates and About**
-10. **About** shows *Version 1.0.2*. **Check for updates** says you're up to date.
+10. **About** shows *Version 1.0.3*. **Check for updates** says you're up to date.
 11. The buttons on About open the right things: **Licence** and **Third-party notices** open text files; **Source code** / **Report a problem** / **Privacy policy** / **opifexstudios.ca** open the browser (GitHub pages need you signed in until the repo is public, and the privacy section is added to the website at release).
 
 **F. Troubleshooting**

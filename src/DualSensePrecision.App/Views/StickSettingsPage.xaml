@@ -8,14 +8,15 @@
     <ScrollViewer>
         <StackPanel Padding="{StaticResource DsPagePadding}" Spacing="20" MaxWidth="1240" HorizontalAlignment="Left">
 
-            <Grid>
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel>
                     <TextBlock Text="Stick Settings" Style="{StaticResource DsPageTitle}" />
                     <TextBlock Style="{StaticResource DsPageSubtitle}">
                         <Run Text="Editing profile" /> <Run Text="{x:Bind ViewModel.ProfileName, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource DsTextPrimaryBrush}" /><Run Text=". Changes apply instantly and save automatically." />
                     </TextBlock>
                 </StackPanel>
-                <SelectorBar x:Name="StickSelector" HorizontalAlignment="Right" VerticalAlignment="Bottom" SelectionChanged="OnStickSelected">
+                <SelectorBar x:Name="StickSelector" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" SelectionChanged="OnStickSelected">
                     <SelectorBarItem Text="Left stick" IsSelected="True" />
                     <SelectorBarItem Text="Right stick" />
                 </SelectorBar>

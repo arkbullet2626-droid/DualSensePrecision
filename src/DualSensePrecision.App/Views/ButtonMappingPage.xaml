@@ -8,12 +8,13 @@
     <ScrollViewer>
         <StackPanel Padding="{StaticResource DsPagePadding}" Spacing="20" MaxWidth="1280" HorizontalAlignment="Left">
 
-            <Grid>
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel>
                     <TextBlock Text="Button Mapping" Style="{StaticResource DsPageTitle}" />
                     <TextBlock x:Name="SubtitleText" Style="{StaticResource DsPageSubtitle}" />
                 </StackPanel>
-                <SelectorBar x:Name="LayerSelector" HorizontalAlignment="Right" VerticalAlignment="Bottom" SelectionChanged="OnLayerSelected">
+                <SelectorBar x:Name="LayerSelector" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" SelectionChanged="OnLayerSelected">
                     <SelectorBarItem Text="Normal layer" IsSelected="True" />
                     <SelectorBarItem Text="Shift layer" />
                 </SelectorBar>
